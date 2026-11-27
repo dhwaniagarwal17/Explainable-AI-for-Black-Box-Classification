@@ -1,6 +1,6 @@
 # Explainable AI for Black-Box Classification: Telco Customer Churn
 
-*Project 9. Global and local explanations of a tree-based churn model, without confusing association with causation.*
+*Global and local explanations of a tree-based churn model, without confusing association with causation.*
 
  **Course:** `<Machine Learning / Mr Charchit Chandra>` &nbsp;
 
