@@ -2,7 +2,7 @@
 
 *Project 9. Global and local explanations of a tree-based churn model, without confusing association with causation.*
 
-**Team:** `<names>` &nbsp;|&nbsp; **Course:** `<course / instructor>` &nbsp;|&nbsp; **Date:** `<date>`
+ **Course:** `<Machine Learning / Mr Charchit Chandra>` &nbsp;
 
 ## Overview
 We predict customer churn on the IBM Telco dataset (7,043 customers, 26.5% churn) and study **how different explanation methods describe the model's decisions**, and where they disagree or mislead. A tuned XGBoost model is explained globally (gain, permutation importance, SHAP) and locally (SHAP and LIME on five hand-picked customers). We then compare the methods quantitatively and show, with three small experiments, why none of this supports causal claims.
