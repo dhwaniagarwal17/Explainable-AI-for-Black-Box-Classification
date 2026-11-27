@@ -34,11 +34,42 @@ We predict customer churn on the IBM Telco dataset (7,043 customers, 26.5% churn
 * **SHAP vs LIME:** on 40 random customers their top-5 feature sets overlap with mean Jaccard 0.60. LIME's top-5 was stable across 10 seeds for the confident-churn case.
 * **Not causal:** retraining without `tenure` shifts credit onto correlated features; "set contract to two-year" edits measure model sensitivity, not a treatment effect.
 
-![SHAP summary](reports/figures/04_shap_beeswarm.png)
-![SHAP local](reports/figures/09_shap_local_A.png)
-![LIME local](reports/figures/10_lime_local_A.png)
+## Figures
 
-> Figures appear after you run the pipeline (or copy them from the notebook run into `reports/figures/`).
+| | |
+|---|---|
+| ![Global SHAP bar](reports/figures/03_shap_global_bar.png) | ![SHAP beeswarm](reports/figures/04_shap_beeswarm.png) |
+| Global SHAP importance (mean \|SHAP\|, log-odds) | SHAP summary: direction and spread of each feature's effect |
+| ![Grouped SHAP](reports/figures/05_shap_grouped.png) | ![Method comparison](reports/figures/08_global_method_comparison.png) |
+| SHAP importance with one-hot columns merged (Contract, tenure, InternetService lead) | Gain vs permutation vs SHAP, each scaled to its maximum |
+| ![Tenure dependence](reports/figures/06_dep_tenure.png) | ![Monthly charges dependence](reports/figures/07_dep_monthly.png) |
+| The model's response to tenure: risk falls steeply in the first months (not a causal dose-response curve) | The model's response to monthly charges |
+
+### Five local explanations (SHAP and LIME)
+Customers were chosen to be informative, not random. Printed top-5 attributions are in [`reports/results/local_cases.txt`](reports/results/local_cases.txt).
+
+| Case | P(churn) | Actual | SHAP waterfall | LIME |
+|---|---|---|---|---|
+| **A.** Confident true positive | 0.90 | churn | ![](reports/figures/09_shap_local_A.png) | ![](reports/figures/10_lime_local_A.png) |
+| **B.** Confident true negative | 0.01 | stay | ![](reports/figures/09_shap_local_B.png) | ![](reports/figures/10_lime_local_B.png) |
+| **C.** False negative (missed churner) | 0.32 | churn | ![](reports/figures/09_shap_local_C.png) | ![](reports/figures/10_lime_local_C.png) |
+| **D.** False positive (false alarm) | 0.84 | stay | ![](reports/figures/09_shap_local_D.png) | ![](reports/figures/10_lime_local_D.png) |
+| **E.** Borderline (threshold 0.33) | 0.33 | stay | ![](reports/figures/09_shap_local_E.png) | ![](reports/figures/10_lime_local_E.png) |
+
+**What the five cases show**
+* **A and B** are textbook: a 1-month, month-to-month, fiber-optic customer is pushed towards churn mostly by short tenure (+0.76 log-odds); a 72-month two-year-contract customer is pushed to "stay" by tenure, contract and low charges.
+* **C (missed churner):** a 54-month customer with high charges and fiber optic. Long tenure (-0.42) and a large `TotalCharges` effect pull the prediction below the threshold even though the customer churned. The model learned that long-tenure customers rarely leave, and this one is an exception.
+* **D (false alarm):** a 2-month, month-to-month, fiber-optic customer on electronic check looks like the typical churner, but stayed. The explanation is faithful to the model; the model is simply wrong for this person.
+* **E (borderline):** short tenure (+0.78) is almost cancelled by low monthly charges (-0.46) and no fiber optic (-0.36), which lands the prediction on the decision threshold.
+* **SHAP vs LIME:** they agree on the *direction* of every shared feature (sign agreement 1.00) but pick the same top-5 features only in part (mean Jaccard 0.60). LIME also gives the contract feature almost the same size effect in all five customers (0.130-0.137) while SHAP's varies from 0.28 to 0.66, i.e. LIME is less customer-specific here.
+
+### Association is not causation
+![Correlations](reports/figures/11_correlations.png)
+
+* Retraining **without `tenure`** barely changes performance (ROC-AUC 0.849 to 0.848), but `TotalCharges` importance jumps from 0.160 to 0.433 (+171%): correlated features absorb the credit, so an importance value is not "the effect of X".
+* Setting every month-to-month customer's contract to two-year **in the model input** drops their mean predicted churn from 0.427 to 0.094. That is the model's sensitivity, not a treatment effect: tenure, charges and customer selection were not changed, so these customers are internally inconsistent.
+
+See also the EDA and performance plots: [`01_eda.png`](reports/figures/01_eda.png), [`02_model_performance.png`](reports/figures/02_model_performance.png).
 
 ## Repository layout
 ```

@@ -1,0 +1,5 @@
+{
+  "shap_vs_lime_top5_jaccard": 0.6,
+  "sign_agreement": 1.0,
+  "lime_seed_stability_jaccard": 1.0
+}

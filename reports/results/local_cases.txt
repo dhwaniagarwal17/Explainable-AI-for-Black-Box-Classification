@@ -1,0 +1,19 @@
+A. True positive (confident churn) | P(churn)=0.90
+  SHAP: tenure +0.76, Contract_Month-to-month +0.45, TotalCharges +0.34, InternetService_Fiber optic +0.33, MonthlyCharges +0.20
+  LIME: Contract_Month-to-month +0.137, tenure +0.123, Contract_Two year +0.100, InternetService_Fiber optic +0.091, MonthlyCharges +0.082
+
+B. True negative (confident stay) | P(churn)=0.01
+  SHAP: tenure -0.67, Contract_Month-to-month -0.66, Contract_Two year -0.60, MonthlyCharges -0.33, InternetService_Fiber optic -0.23
+  LIME: Contract_Month-to-month -0.130, Contract_Two year -0.097, InternetService_Fiber optic -0.088, tenure -0.081, MonthlyCharges -0.058
+
+C. False negative (missed churner) | P(churn)=0.32
+  SHAP: tenure -0.42, InternetService_Fiber optic +0.30, MonthlyCharges +0.30, Contract_Month-to-month +0.28, TotalCharges -0.26
+  LIME: Contract_Month-to-month +0.136, Contract_Two year +0.099, InternetService_Fiber optic +0.088, MonthlyCharges +0.078, tenure -0.049
+
+D. False positive (false alarm) | P(churn)=0.84
+  SHAP: tenure +0.51, Contract_Month-to-month +0.46, InternetService_Fiber optic +0.32, TotalCharges +0.20, PaymentMethod_Electronic check +0.18
+  LIME: Contract_Month-to-month +0.136, tenure +0.118, Contract_Two year +0.097, InternetService_Fiber optic +0.090, InternetService_No +0.050
+
+E. Borderline (closest to threshold) | P(churn)=0.33
+  SHAP: tenure +0.78, MonthlyCharges -0.46, TotalCharges +0.39, Contract_Month-to-month +0.39, InternetService_Fiber optic -0.36
+  LIME: Contract_Month-to-month +0.132, tenure +0.122, Contract_Two year +0.091, InternetService_Fiber optic -0.088, PaymentMethod_Electronic check +0.050

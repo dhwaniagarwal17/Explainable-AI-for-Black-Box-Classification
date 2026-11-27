@@ -46,6 +46,22 @@ Class-imbalance handling (5-fold OOF, best-F1 threshold): baseline F1 0.640 / RO
 * Rank agreement between gain, permutation and SHAP (Spearman): gain-permutation 0.86, gain-SHAP 0.84, permutation-SHAP 0.94.
 * SHAP vs LIME on 40 random customers: mean top-5 Jaccard overlap 0.60. LIME top-5 sets were identical across 10 random seeds for the confident-churn case (Jaccard 1.00).
 
+### Local cases (XGBoost, threshold 0.33)
+
+| Case | P(churn) | Actual | tenure | Monthly | Contract | Fiber | TechSupport | E-check |
+|---|---|---|---|---|---|---|---|---|
+| A. True positive | 0.897 | churn | 1 | 95.10 | month-to-month | yes | no | yes |
+| B. True negative | 0.012 | stay | 72 | 23.75 | two year | no | no | no |
+| C. False negative | 0.322 | churn | 54 | 111.10 | month-to-month | yes | yes | yes |
+| D. False positive | 0.837 | stay | 2 | 84.05 | month-to-month | yes | no | yes |
+| E. Borderline | 0.330 | stay | 1 | 19.45 | month-to-month | no | no | yes |
+
+SHAP additivity check: max error 2.9e-06; base value (average log-odds) -1.026. SHAP vs LIME over 40 random customers: top-5 Jaccard 0.60, sign agreement 1.00; LIME stability over 10 seeds 1.00.
+
+### Association vs causation experiments
+* Retraining without `tenure`: ROC-AUC 0.8492 -> 0.8482; mean |SHAP| of `TotalCharges` 0.160 -> 0.433 (+171%), `Contract_Month-to-month` 0.503 -> 0.551, `InternetService_Fiber optic` 0.291 -> 0.319.
+* Counterfactual input edit (month-to-month -> two-year, n = 773): mean predicted P(churn) 0.427 -> 0.094 (-0.333). Model sensitivity only.
+
 ## 4. Published context
 
 Leakage-free studies on the same IBM Telco data report ROC-AUC about 0.83-0.85 and F1 about 0.63, e.g. a tuned CatBoost with threshold optimisation: accuracy 77.7%, recall 73.5%, F1 0.637, ROC-AUC 0.840 (arXiv:2607.10260); AUC band 0.831-0.841 across models (arXiv:2608.26151). Our F1-threshold operating point (accuracy 76.9%, recall 73.8%, F1 0.629, ROC-AUC 0.849) is in line with these.
